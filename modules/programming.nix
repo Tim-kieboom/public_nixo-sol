@@ -23,8 +23,13 @@
     kdePackages.qtdeclarative # qml
     typescript-language-server # ts
     lua-language-server # lua
+    gopls # go
     ccls # c
     nil # nix
+
+    # go
+    go # compiler
+    golangci-lint # go linter
 
     # C
     cmake

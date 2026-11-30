@@ -292,6 +292,7 @@ do
     local locked = { locked = true }
     local lockRepeating = { locked = true, repeating = true }
     local playerctl = "playerctl --player=" .. music
+    local audioclt = "sol-shell ipc call osd"
     local logoutCmd = "command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"
 
     -- ─── Switch-Workspace  ─────────────────────────────────────────────────────
@@ -338,12 +339,12 @@ do
         { new_keybind("mouse_up"),     hl.dsp.focus({ workspace = "e-1" }) },
 
         -- ─── Audio ─────────────────────────────────────────────────────────────────
-        { "XF86AudioRaiseVolume",      hl.dsp.exec_cmd("sol-shell ipc call osd volumeUp") },
-        { "XF86AudioLowerVolume",      hl.dsp.exec_cmd("sol-shell ipc call osd volumeDown") },
-        { "XF86AudioMute",             hl.dsp.exec_cmd("sol-shell ipc call osd mute") },
-        { keybinds.audio.vulumeUp,     hl.dsp.exec_cmd("sol-shell ipc call osd volumeUp") },
-        { keybinds.audio.vulumeDown,   hl.dsp.exec_cmd("sol-shell ipc call osd volumeDown") },
-        { keybinds.audio.mute,         hl.dsp.exec_cmd("sol-shell ipc call osd mute") },
+        { "XF86AudioRaiseVolume",      hl.dsp.exec_cmd(audioclt .. " volumeUp") },
+        { "XF86AudioLowerVolume",      hl.dsp.exec_cmd(audioclt .. " volumeDown") },
+        { "XF86AudioMute",             hl.dsp.exec_cmd(audioclt .. " mute") },
+        { keybinds.audio.vulumeUp,     hl.dsp.exec_cmd(audioclt .. " volumeUp") },
+        { keybinds.audio.vulumeDown,   hl.dsp.exec_cmd(audioclt .. " volumeDown") },
+        { keybinds.audio.mute,         hl.dsp.exec_cmd(audioclt .. " mute") },
 
         -- ─── Music ─────────────────────────────────────────────────────────────────
         { keybinds.music.openMusicApp, hl.dsp.exec_cmd(music) },
