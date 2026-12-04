@@ -4,10 +4,15 @@
 
 -- monitors and workspace placement are per machine: ~/.config/hypr/monitors.lua
 -- (from hosts/<name>/monitors.lua in the nixos repo)
-local ok, err = pcall(require, "monitors")
-if not ok then
-    hl.exec_cmd("notify-send 'Hyprland' 'monitors.lua failed: " .. tostring(err) .. "'")
+
+local function loadMonitorsLua()
+    local ok, err = pcall(require, "monitors")
+    if not ok then
+        hl.exec_cmd("notify-send 'Hyprland' 'monitors.lua failed: " .. tostring(err) .. "'")
+    end
 end
+
+loadMonitorsLua()
 
 ---------------------
 ---- MY PROGRAMS ----
@@ -34,6 +39,7 @@ local browser       = "brave"
 local notes         = "obsidian"
 local music         = "spotify"
 local ai            = "claude-desktop"
+local aiVm          = "/home/timk/vms/claude/run.sh"
 local copyHistory   = "~/.local/bin/cliphist-paste.sh"
 local tts           = "flatpak run net.mkiol.SpeechNote"
 local game          = "steam"
@@ -54,6 +60,7 @@ local keybinds      = {
     browser = new_keybind("B"),
     editor = new_keybind("Z"),
     ai = new_keybind("A"),
+    aiVm = new_keybind("A", "SHIFT"),
     game = new_keybind("G"),
 
     audio = {
@@ -87,10 +94,10 @@ local keybinds      = {
         focusUp = new_keybind("up"),
         focusDown = new_keybind("down"),
 
-        moveLeft = new_keybind("left ", "SHIFT"),
+        moveLeft = new_keybind("left", "SHIFT"),
         moveRight = new_keybind("right", "SHIFT"),
-        moveUp = new_keybind("up   ", "SHIFT"),
-        moveDown = new_keybind("down ", "SHIFT"),
+        moveUp = new_keybind("up", "SHIFT"),
+        moveDown = new_keybind("down", "SHIFT"),
 
         drag = new_keybind("mouse:272"),
         resize = new_keybind("mouse:273"),
@@ -150,7 +157,6 @@ do
             border_size      = 2,
 
             col              = {
-                -- { colors = { "rgba(33ccffee)", "rgba(00ff99ee)" }, angle = 45 },
                 active_border   = "rgb(c7c896)",
                 inactive_border = "rgba(595959aa)",
             },
@@ -319,6 +325,7 @@ do
         { keybinds.browser,            hl.dsp.exec_cmd(browser) },
         { keybinds.editor,             hl.dsp.exec_cmd(editor) },
         { keybinds.ai,                 hl.dsp.exec_cmd(ai) },
+        { keybinds.aiVm,               hl.dsp.exec_cmd(aiVm) },
         { keybinds.game,               hl.dsp.exec_cmd(game) },
 
         -- ─── Window ────────────────────────────────────────────────────────────────
