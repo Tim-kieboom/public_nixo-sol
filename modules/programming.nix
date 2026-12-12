@@ -1,8 +1,6 @@
 {
   pkgs,
   inputs,
-  vars,
-  lib,
   ...
 }:
 {
@@ -16,26 +14,35 @@
         pyflakes
         pycodestyle
         mccabe
-        black
+        black # python fmt
+        ps.pytest
+        ps.debugpy # python package manager
       ]
     ))
     vscode-langservers-extracted # html/css/json
     kdePackages.qtdeclarative # qml
     typescript-language-server # ts
     lua-language-server # lua
+    csharp-ls # c-sharp
+    taplo # Cargo.toml
     gopls # go
     ccls # c
     nil # nix
 
     # go
     go # compiler
+    delve # go debugger
     golangci-lint # go linter
 
     # C
-    cmake
     gcc # c compiler/linker
     gpp # c++ copmiler/linker
+    cmake
     clang
+
+    # C-Sharp
+    netcoredbg # c-sharp debugger
+    dotnet-sdk_10 # compiler
 
     # rust
     cargo
@@ -48,6 +55,8 @@
 
     nixfmt # nix formatter
     lld # linker
+
+    # python
     python3 # python
 
     # version control
@@ -57,6 +66,12 @@
     # trcode terminal ide
     inputs.terminal_code.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
+
+  environment.sessionVariables = {
+    DOTNET_ROOT = "${pkgs.dotnet-sdk}/share/dotnet";
+    DOTNET_ROOT_X64 = "${pkgs.dotnet-sdk}/share/dotnet";
+    DOTNET_MULTILEVEL_LOOKUP = "0";
+  };
 
   # linker
   programs.nix-ld = {
