@@ -63,7 +63,10 @@ in
     # --Games--
     # minecraft
     (prismlauncher.override {
-      jdks = [ jdk25 ];
+      jdks = [
+        jdk25
+        jdk21
+      ];
     })
 
     # --Programming--
