@@ -66,6 +66,7 @@ in
       jdks = [
         jdk25
         jdk21
+        jdk17
       ];
     })
 
