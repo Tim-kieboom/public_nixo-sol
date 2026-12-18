@@ -59,6 +59,8 @@ in
     brave
     # document viewer (ebook reader)
     kdePackages.okular
+    # text to speech engine
+    piper-tts
 
     # --Games--
     # minecraft

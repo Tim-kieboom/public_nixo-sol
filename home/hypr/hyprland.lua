@@ -41,7 +41,7 @@ local music         = "spotify"
 local ai            = "claude-desktop --password-store=gnome-libsecret"
 local aiVm          = "/home/timk/vms/claude/run.sh"
 local copyHistory   = "~/.local/bin/cliphist-paste.sh"
-local tts           = "flatpak run net.mkiol.SpeechNote"
+local readAloud     = terminal .. "--class readaloud python3 /etc/nixos/home/bash/readAloud.py"
 local game          = "steam"
 local lockscreen    = "sol-shell ipc call lock lock"
 local pickWallPaper = "sol-shell ipc call wallpaper pickWorkspace"
@@ -81,7 +81,7 @@ local keybinds      = {
     screenshotRegion = new_keybind("S", "SHIFT"),
 
     copyHistory = new_keybind("V"),
-    TTS = new_keybind("T"),
+    readAloud = new_keybind("T", "SHIFT"),
 
     window = {
         close = new_keybind("C"),
@@ -295,6 +295,11 @@ do
         end
     end
 
+    local scrollUp = "mouse_up"
+    local scrolllDown = "mouse_down"
+    local leftClick = "mouse:272"
+    local rightClick = "mouse:273"
+
     local locked = { locked = true }
     local lockRepeating = { locked = true, repeating = true }
     local playerctl = "playerctl --player=" .. music
@@ -342,8 +347,10 @@ do
         { keybinds.window.moveDown,    hl.dsp.window.move({ direction = "down" }) },
 
         -- ─── Scoll-Workspace  ─────────────────────────────────────────────────────
-        { new_keybind("mouse_down"),   hl.dsp.focus({ workspace = "e+1" }) },
-        { new_keybind("mouse_up"),     hl.dsp.focus({ workspace = "e-1" }) },
+        { new_keybind(scrollUp),       hl.dsp.focus({ workspace = "e-1" }) },
+        { new_keybind(scrolllDown),    hl.dsp.focus({ workspace = "e+1" }) },
+        { new_keybind(leftClick),      hl.dsp.window.drag(),                                            { mouse = true } },
+        { new_keybind(rightClick),     hl.dsp.window.resize(),                                          { mouse = true } },
 
         -- ─── Audio ─────────────────────────────────────────────────────────────────
         { "XF86AudioRaiseVolume",      hl.dsp.exec_cmd(audioclt .. " volumeUp") },
@@ -364,7 +371,7 @@ do
         { keybinds.screenshot,         hl.dsp.exec_cmd("hyprshot -m output") },
         { keybinds.screenshotRegion,   hl.dsp.exec_cmd("hyprshot -m region") },
         { keybinds.copyHistory,        hl.dsp.exec_cmd(copyHistory) },
-        { keybinds.TTS,                hl.dsp.exec_cmd(tts) },
+        { keybinds.readAloud,          hl.dsp.exec_cmd(readAloud) },
 
         -- ─── Mic  ─────────────────────────────────────────────────────
         { "XF86AudioMicMute",          hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"), lockRepeating },
@@ -431,6 +438,16 @@ hl.window_rule({
 
     move  = "20 monitor_h-120",
     float = true,
+})
+
+-- floating mini player for readaloud.py
+hl.window_rule({
+    name   = "readaloud-float",
+    match  = { class = "^readaloud$" },
+
+    float  = true,
+    size   = "700 120",
+    center = true,
 })
 
 -- sol-shell: blur what shows through the see-through Wofi launcher. Thunar and Zen
