@@ -321,11 +321,11 @@
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1797697746,
-        "narHash": "sha256-a/EwIu+bIWzAjdDyFA+1fQFmQZc5bYIobmvR2hXsQHg=",
+        "lastModified": 1797878424,
+        "narHash": "sha256-GxLbNawypCbvKXWYT5h+haTJWs3KTNkaGu4KazIlwLQ=",
         "owner": "Tim-kieboom",
         "repo": "TerminalCode",
-        "rev": "7b6988871e7745e40f23bca07fd644793e523e17",
+        "rev": "94b33de57146ea799441b61ea2662e430ac9182c",
         "type": "github"
       },
       "original": {
