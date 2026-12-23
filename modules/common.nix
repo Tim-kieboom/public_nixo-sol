@@ -8,6 +8,11 @@
 }:
 
 {
+
+  nixpkgs.config.permittedInsecurePackages = [
+    "cloud-hypervisor-53.1"
+  ];
+
   imports = [
     inputs.sol-shell.nixosModules.greeter
   ];
@@ -110,7 +115,7 @@
 
   # --Packages--
   services.flatpak.enable = true;
-  
+
   environment.systemPackages = with pkgs; [
     # partition tool
     gparted
