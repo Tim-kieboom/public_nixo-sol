@@ -64,7 +64,7 @@
     gh # github cli
 
     # trcode terminal ide
-    inputs.terminal_code.packages.${pkgs.stdenv.hostPlatform.system}.default
+    inputs.trcode.packages.${pkgs.stdenv.hostPlatform.system}.default
   ];
 
   environment.sessionVariables = {

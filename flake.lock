@@ -228,7 +228,7 @@
         "sol-shell": "sol-shell",
         "soltop": "soltop",
         "spicetify-nix": "spicetify-nix",
-        "terminal_code": "terminal_code"
+        "trcode": "trcode"
       }
     },
     "sol-shell": {
@@ -316,16 +316,16 @@
         "type": "github"
       }
     },
-    "terminal_code": {
+    "trcode": {
       "inputs": {
         "nixpkgs": "nixpkgs_7"
       },
       "locked": {
-        "lastModified": 1798047869,
-        "narHash": "sha256-/2gfYLuGA+pE6amR834WghuPrGJYfi6cv+Y6HaW0N3k=",
+        "lastModified": 1798137898,
+        "narHash": "sha256-t927xcTiJhgt6Utbc4UtNSUCOwDC4DHciM9pgCBcAzo=",
         "owner": "Tim-kieboom",
         "repo": "TerminalCode",
-        "rev": "89165929ec2820be002b7cea7afb4614cdfbb493",
+        "rev": "7fa9043eff9921713eef846e9086c2acdab509f0",
         "type": "github"
       },
       "original": {

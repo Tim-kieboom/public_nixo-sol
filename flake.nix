@@ -13,7 +13,7 @@
     spicetify-nix.url = "github:Gerg-L/spicetify-nix";
 
     # terminal ide
-    terminal_code.url = "github:Tim-kieboom/TerminalCode";
+    trcode.url = "github:Tim-kieboom/TerminalCode";
 
     # task manager
     soltop.url = "github:Tim-kieboom/Soltop";
